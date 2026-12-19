@@ -4,35 +4,59 @@ import "fmt"
 
 func main() {
 	var desimal, sisa, bit int
-	var binner string
+	var binner, input string
 	binner = ""
 
-	fmt.Println("=======================")
-	fmt.Println("   Desimal -> Binner   ")
-	fmt.Println("=======================")
-	fmt.Print("[?] Desimal : ")
-	fmt.Scanln(&desimal)
+	var valid = true
 
-	if desimal <= 15 {
-		bit = 4
-	} else if desimal <= 255 {
-		bit = 8
-	} else if desimal <= 4096 {
-		bit = 12
-	} else {
-		bit = 16
-	}
+	for valid {
+		//Program Utama
+		fmt.Println("=======================")
+		fmt.Println("   Desimal -> Binner   ")
+		fmt.Println("=======================")
+		fmt.Print("[?] Desimal : ")
+		fmt.Scanln(&desimal)
 
-	for i := 1; i <= bit; i++ {
-		sisa = desimal % 2
-		desimal = desimal / 2
-		if sisa == 0 {
-			binner = "0" + binner
+		if desimal <= 15 {
+			bit = 4
+		} else if desimal <= 255 {
+			bit = 8
+		} else if desimal <= 4096 {
+			bit = 12
 		} else {
-			binner = "1" + binner
+			bit = 16
 		}
-	}
 
-	fmt.Println("[+] Binner  :", binner)
+		for i := 1; i <= bit; i++ {
+			sisa = desimal % 2
+			desimal = desimal / 2
+			if sisa == 0 {
+				binner = "0" + binner
+			} else {
+				binner = "1" + binner
+			}
+		}
+
+		fmt.Println("[+] Binner  :", binner)
+		fmt.Println("=======================")
+
+		//Validasi Input Program Berulang
+
+		var inputValid = true
+
+		for inputValid {
+			fmt.Print("Ulang lagi [Ya/Tidak] : ")
+			fmt.Scanln(&input)
+
+			if input == "Ya" {
+				valid = true
+				inputValid = false
+			} else if input == "Tidak" {
+				valid = false
+				inputValid = false
+			}
+		}
+
+	}
 	fmt.Println("=======================")
 }
