@@ -5,18 +5,29 @@ import "fmt"
 func main() {
 	var desimal, sisa, bit int
 	var binner, input string
-	binner = ""
+	var cekLoop, cekDesimal, cekInput bool
 
-	var valid = true
+	cekLoop = true
 
-	for valid {
+	for cekLoop {
 		//Program Utama
 		fmt.Println("=======================")
 		fmt.Println("   Desimal -> Binner   ")
 		fmt.Println("=======================")
-		fmt.Print("[?] Desimal : ")
-		fmt.Scanln(&desimal)
 
+		cekDesimal = true
+
+		for cekDesimal {
+			fmt.Print("[?] Desimal : ")
+			fmt.Scanln(&desimal)
+
+			if desimal < 0 {
+				fmt.Println("[!] Input harus bilangan Bulat Positif!")
+			} else {
+				cekDesimal = false
+			}
+
+		}
 		if desimal <= 15 {
 			bit = 4
 		} else if desimal <= 255 {
@@ -27,6 +38,7 @@ func main() {
 			bit = 16
 		}
 
+		binner = ""
 		for i := 1; i <= bit; i++ {
 			sisa = desimal % 2
 			desimal = desimal / 2
@@ -42,18 +54,20 @@ func main() {
 
 		//Validasi Input Program Berulang
 
-		var inputValid = true
+		cekInput = true
 
-		for inputValid {
+		for cekInput {
 			fmt.Print("Ulang lagi [Ya/Tidak] : ")
 			fmt.Scanln(&input)
 
 			if input == "Ya" {
-				valid = true
-				inputValid = false
+				cekInput = false
+				cekLoop = true
 			} else if input == "Tidak" {
-				valid = false
-				inputValid = false
+				cekInput = false
+				cekLoop = false
+			} else {
+				fmt.Println("[!] Input Tidak Sesuai")
 			}
 		}
 
