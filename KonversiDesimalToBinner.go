@@ -5,10 +5,13 @@ import "fmt"
 func main() {
 	var desimal, sisa, bit int
 	var binner string
-
 	binner = ""
 
-	fmt.Scan(&desimal)
+	fmt.Println("=======================")
+	fmt.Println("   Desimal -> Binner   ")
+	fmt.Println("=======================")
+	fmt.Print("[?] Desimal : ")
+	fmt.Scanln(&desimal)
 
 	if desimal <= 15 {
 		bit = 4
@@ -30,5 +33,6 @@ func main() {
 		}
 	}
 
-	fmt.Println(binner)
+	fmt.Println("[+] Binner  :", binner)
+	fmt.Println("=======================")
 }
