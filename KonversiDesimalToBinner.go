@@ -5,7 +5,9 @@ import "fmt"
 func main() {
 	var desimal, sisa, bit int
 	var binner, input string
-	var cekLoop, cekDesimal, cekInput bool
+	var cekLoop, cekDesimal, cekInput, cekError bool
+	var err, errScan error
+	var sisaInput byte
 
 	cekLoop = true
 
@@ -18,16 +20,36 @@ func main() {
 		cekDesimal = true
 
 		for cekDesimal {
+
 			fmt.Print("[?] Desimal : ")
-			fmt.Scanln(&desimal)
+			_, err = fmt.Scanln(&desimal)
 
-			if desimal < 0 {
-				fmt.Println("[!] Input harus bilangan Bulat Positif!")
+			if err != nil {
+
+				fmt.Println("[!] Input Tidak Sesuai")
+
+				cekError = true
+
+				for cekError {
+
+					_, errScan = fmt.Scanf("%c", &sisaInput)
+
+					if errScan != nil || sisaInput == '\n' {
+						cekError = false
+					}
+				}
+
+			} else if desimal < 0 {
+
+				fmt.Println("[!] Input Tidak Sesuai")
+
 			} else {
-				cekDesimal = false
-			}
 
+				cekDesimal = false
+
+			}
 		}
+
 		if desimal <= 15 {
 			bit = 4
 		} else if desimal <= 255 {
@@ -58,9 +80,24 @@ func main() {
 
 		for cekInput {
 			fmt.Print("Ulang lagi [Ya/Tidak] : ")
-			fmt.Scanln(&input)
+			_, err = fmt.Scanln(&input)
 
-			if input == "Ya" {
+			if err != nil {
+
+				fmt.Println("[!] Input Tidak Sesuai")
+
+				cekError = true
+
+				for cekError {
+
+					_, err = fmt.Scanf("%c", &sisaInput)
+
+					if err != nil || sisaInput == '\n' {
+						cekError = false
+					}
+				}
+
+			} else if input == "Ya" {
 				cekInput = false
 				cekLoop = true
 			} else if input == "Tidak" {
