@@ -54,7 +54,7 @@ func main() {
 			bit = 4
 		} else if desimal <= 255 {
 			bit = 8
-		} else if desimal <= 4096 {
+		} else if desimal <= 4095 {
 			bit = 12
 		} else {
 			bit = 16
