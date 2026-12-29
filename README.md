@@ -4,7 +4,7 @@ Aplikasi konversi desimal ke biner akan dibuat pada antarmuka teks sederhana den
 
 ## Source Code
 
-### KonversiDesimalToBinner.go
+### DesimalToBinner_With_ErrorFunction.go
 
 ```go
 package main
@@ -12,7 +12,7 @@ package main
 import "fmt"
 
 func main() {
-	var desimal, sisa, bit int
+	var desimal, sisa, bit, i int
 	var binner, input string
 	var cekLoop, cekDesimal, cekInput, cekError bool
 	var err, errScan error
@@ -70,7 +70,7 @@ func main() {
 		}
 
 		binner = ""
-		for i := 1; i <= bit; i++ {
+		for i = 1; i <= bit; i++ {
 			sisa = desimal % 2
 			desimal = desimal / 2
 			if sisa == 0 {
@@ -127,7 +127,7 @@ func main() {
 Pastikan Go sudah terinstal.
 
 ```bash
-go run KonversiDesimalToBinner.go
+go run DesimalToBinner_With_ErrorFunction.go
 ```
 
 ## Fitur Program
