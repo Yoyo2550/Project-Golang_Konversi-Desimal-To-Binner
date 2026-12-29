@@ -3,7 +3,7 @@ package main
 import "fmt"
 
 func main() {
-	var desimal, sisa, bit int
+	var desimal, sisa, bit, i int
 	var binner, input string
 	var cekLoop, cekDesimal, cekInput, cekError bool
 	var err, errScan error
@@ -61,7 +61,7 @@ func main() {
 		}
 
 		binner = ""
-		for i := 1; i <= bit; i++ {
+		for i = 1; i <= bit; i++ {
 			sisa = desimal % 2
 			desimal = desimal / 2
 			if sisa == 0 {
